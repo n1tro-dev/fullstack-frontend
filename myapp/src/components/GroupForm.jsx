@@ -36,9 +36,7 @@ function GroupForm() {
             autoFocus
             margin="dense"
             label="Название группы"
-            type="text"
             fullWidth
-            variant="outlined"
             value={name}
             onChange={(e) => setName(e.target.value)}
             sx={{ mt: 1 }}
