@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { DataGrid } from '@mui/x-data-grid';
-import { Snackbar, Button, Select, MenuItem } from '@mui/material';
+import { Snackbar, Button, Select, MenuItem, IconButton, Tooltip, Stack } from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
 import api from '../api';
 import ProfileForm from './ProfileForm';
-import StudentForm from './StudentForm'; // Теперь это модальное окно
+import StudentForm from './StudentForm';
 
 function StudentList() {
   const queryClient = useQueryClient();
@@ -41,6 +42,7 @@ function StudentList() {
       api.put(`/api/students/${studentId}/group/${groupId}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
+      queryClient.invalidateQueries({ queryKey: ['groups'] });
     },
   });
 
@@ -51,17 +53,19 @@ function StudentList() {
     {
       field: 'group',
       headerName: 'Группа',
-      width: 200,
+      width: 180,
       renderCell: (params) => {
         const student = params.row;
         if (student.group) return <strong>{student.group.name}</strong>;
-        
+
         return (
           <Select
             size="small"
             displayEmpty
             value=""
-            onChange={(e) => assignGroupMutation.mutate({ studentId: student.id, groupId: e.target.value })}
+            onChange={(e) =>
+              assignGroupMutation.mutate({ studentId: student.id, groupId: e.target.value })
+            }
           >
             <MenuItem value="" disabled>-- Выбрать --</MenuItem>
             {groups.map((g) => (
@@ -74,36 +78,55 @@ function StudentList() {
     {
       field: 'profile',
       headerName: 'Профиль',
-      width: 250,
+      width: 260,
+      sortable: false,
       renderCell: (params) => {
         const student = params.row;
         if (student.profile) {
           return (
-            <span style={{ fontSize: '0.85rem' }}>
-              {student.profile.bio} (<a href={student.profile.githubUrl} target="_blank" rel="noreferrer">GitHub</a>)
-            </span>
+            <Stack direction="row" spacing={1} alignItems="center">
+              <span>{student.profile.bio || 'Без описания'}</span>
+              {student.profile.githubUrl && (
+                <a href={student.profile.githubUrl} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+              )}
+            </Stack>
           );
         }
-        return <Button size="small" onClick={() => setActiveStudentForProfile(student)}>+ Профиль</Button>;
+
+        return (
+          <Button
+            size="small"
+            variant="outlined"
+            onClick={() => setActiveStudentForProfile(student)}
+          >
+            + Профиль
+          </Button>
+        );
       },
     },
     {
       field: 'actions',
       headerName: 'Действия',
-      width: 150,
+      width: 100,
       sortable: false,
       filterable: false,
       renderCell: (params) => (
-        <Button 
-          color="error" 
-          onClick={() => {
-            if (window.confirm(`Удалить студента ${params.row.name}?`)) {
-              deleteMutation.mutate(params.row.id);
-            }
-          }}
-        >
-          Удалить
-        </Button>
+        <Tooltip title="Удалить студента">
+          <IconButton
+            aria-label="delete"
+            color="error"
+            size="small"
+            onClick={() => {
+              if (window.confirm(`Удалить студента ${params.row.name}?`)) {
+                deleteMutation.mutate(params.row.id);
+              }
+            }}
+          >
+            <DeleteIcon fontSize="small" />
+          </IconButton>
+        </Tooltip>
       ),
     },
   ];

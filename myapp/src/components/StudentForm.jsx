@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField } from '@mui/material';
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField, Stack } from '@mui/material';
 import api from '../api';
 
 function StudentForm() {
@@ -30,28 +30,24 @@ function StudentForm() {
       <Dialog open={open} onClose={() => setOpen(false)}>
         <DialogTitle>Добавить нового студента</DialogTitle>
         <DialogContent>
-          <TextField
-            autoFocus
-            margin="dense"
-            name="name"
-            label="ФИО студента"
-            type="text"
-            fullWidth
-            variant="outlined"
-            value={student.name}
-            onChange={handleChange}
-            sx={{ mb: 2, mt: 1 }}
-          />
-          <TextField
-            margin="dense"
-            name="email"
-            label="Email"
-            type="email"
-            fullWidth
-            variant="outlined"
-            value={student.email}
-            onChange={handleChange}
-          />
+          <Stack spacing={2} mt={1}>
+            <TextField
+              autoFocus
+              name="name"
+              label="ФИО студента"
+              fullWidth
+              value={student.name}
+              onChange={handleChange}
+            />
+            <TextField
+              name="email"
+              label="Email"
+              type="email"
+              fullWidth
+              value={student.email}
+              onChange={handleChange}
+            />
+          </Stack>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setOpen(false)}>Отмена</Button>

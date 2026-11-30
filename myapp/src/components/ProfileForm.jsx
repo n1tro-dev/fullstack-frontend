@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField } from '@mui/material';
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField, Stack } from '@mui/material';
 import api from '../api';
 
 function ProfileForm({ student, onCancel }) {
@@ -24,28 +24,24 @@ function ProfileForm({ student, onCancel }) {
     <Dialog open={true} onClose={onCancel} maxWidth="sm" fullWidth>
       <DialogTitle>Профиль студента: {student.name}</DialogTitle>
       <DialogContent>
-        <TextField
-          autoFocus
-          margin="dense"
-          label="Краткая биография (Bio)"
-          type="text"
-          fullWidth
-          multiline
-          rows={3}
-          variant="outlined"
-          value={bio}
-          onChange={(e) => setBio(e.target.value)}
-          sx={{ mb: 2, mt: 1 }}
-        />
-        <TextField
-          margin="dense"
-          label="Ссылка на GitHub"
-          type="url"
-          fullWidth
-          variant="outlined"
-          value={githubUrl}
-          onChange={(e) => setGithubUrl(e.target.value)}
-        />
+        <Stack spacing={2} mt={1}>
+          <TextField
+            autoFocus
+            label="Краткая биография (Bio)"
+            fullWidth
+            multiline
+            rows={3}
+            value={bio}
+            onChange={(e) => setBio(e.target.value)}
+          />
+          <TextField
+            label="Ссылка на GitHub"
+            type="url"
+            fullWidth
+            value={githubUrl}
+            onChange={(e) => setGithubUrl(e.target.value)}
+          />
+        </Stack>
       </DialogContent>
       <DialogActions>
         <Button onClick={onCancel}>Отмена</Button>
