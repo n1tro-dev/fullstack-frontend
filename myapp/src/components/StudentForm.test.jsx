@@ -15,13 +15,10 @@ describe('StudentForm tests', () => {
       </QueryClientProvider>
     );
 
-    // Кликаем по кнопке открытия формы
     await userEvent.click(screen.getByText(/Новый студент/i));
 
-    // Проверяем, что модальное окно открылось
     expect(screen.getByText(/Добавить нового студента/i)).toBeInTheDocument();
 
-    // Вводим имя студента
     const nameInput = screen.getByLabelText(/ФИО студента/i);
     await userEvent.type(nameInput, 'Иван Иванов');
     expect(nameInput).toHaveValue('Иван Иванов');
